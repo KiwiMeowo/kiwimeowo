@@ -1,5 +1,8 @@
 {
+  "readme":"In the current variable, 0 means haven't reached the time, 1 means the current quarter, 2 means completed quarter",
   "blogquarter":[
     "2026/4th","2026/3rd","2026/2nd","2026/1st",
-  "2025/4th","2025/3rd","2025/2nd","2025/1st"]
+  "2025/4th","2025/3rd","2025/2nd","2025/1st"],
+  "years":[2026,2025,2024],
+  "current":[1,2,2,2]
 }

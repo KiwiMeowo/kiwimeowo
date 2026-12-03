@@ -136,33 +136,24 @@ a{cursor:pointer}
     <button class="navcoll">Blog Options</button>
     <div class="open">
     <div class="openinner">
-    <button class="navcoll" type="button">2026 Blogs...</button>
-		<div class="open">
-		<div class="openinner">
-    <button onclick="Current()" type="button">Oct-Dec</button>
-    <button onclick="fetchHtml('2026/3rd')" type="button">Jul-Sep</button>
-    <button onclick="fetchHtml('2026/2nd')" type="button">Apr-Jun</button>
-		<button onclick="fetchHtml('2026/1st')" type="button">Jan-Mar</button>
-		</div>
-		</div>
-    <button class="navcoll" type="button">2025 Blogs...</button>
-		<div class="open">
-		<div class="openinner">
-    <button onclick="fetchHtml('2025/4th');" type="button">Oct-Dec</button>
-    <button onclick="fetchHtml('2025/3rd');" type="button">Jul-Sep</button>
-    <button onclick="fetchHtml('2025/2nd');" type="button">Apr-Jun</button>
-		<button onclick="fetchHtml('2025/1st');" type="button">Jan-Mar</button>
-		</div>
-		</div>
-		<button class="navcoll" type="button">2024 Blogs...</button>
+    {% for year in blogquarter.years %}
+		<button class="navcoll" type="button">{{year}} Blogs...</button>
 		<div class="open">
 		<div>
-		  <button onclick="fetchHtml('2024/4th');" type="button">Oct-Dec</button>
-		<button onclick="fetchHtml('2024/3rd');" type="button">Jul-Sep</button>
-		<button onclick="fetchHtml('2024/2nd');" type="button">Apr-Jun</button>
-		<button onclick="fetchHtml('2024/1st');" type="button">Jan-Mar</button>
+    {% if year != blogquarter.years[0] %}
+		  <button onclick="fetchHtml('{{ year }}/4th');" type="button">Oct-Dec</button>
+		<button onclick="fetchHtml('{{ year }}/3rd');" type="button">Jul-Sep</button>
+		<button onclick="fetchHtml('{{ year }}/2nd');" type="button">Apr-Jun</button>
+		<button onclick="fetchHtml('{{ year }}/1st');" type="button">Jan-Mar</button>
+    {% else %}
+    {% if blogquarter.current[0] != 0 %}<button onclick="{% if blogquarter.current[0] == 2 %}fetchHtml('{{ year }}/4th'){% else %}Current(){% endif %};" type="button">Oct-Dec</button> {% endif %}
+		{% if blogquarter.current[1] != 0 %}<button onclick="{% if blogquarter.current[1] == 2 %}fetchHtml('{{ year }}/3rd'){% else %}Current(){% endif %};" type="button">Jul-Sep</button>{% endif %}
+		{% if blogquarter.current[2] != 0 %}<button onclick="{% if blogquarter.current[2] == 2 %}fetchHtml('{{ year }}/2nd'){% else %}Current(){% endif %};" type="button">Apr-Jun</button>{% endif %}
+		{% if blogquarter.current[3] != 0 %}<button onclick="{% if blogquarter.current[3] == 2 %}fetchHtml('{{ year }}/1st'){% else %}Current(){% endif %};" type="button">Jan-Mar</button>{% endif %}
+    {% endif %}
 		</div>
 		</div>
+    {% endfor %}
 		<button onclick="fetchHtml('2023');">2023 Blog</button>
 		</div>
 		</div>
@@ -183,34 +174,22 @@ a{cursor:pointer}
         <div class="inner">
 		<a class="bar" href="/index.html" style="--svg:url(assets/home.svg)">Home</a>
     <a class="bar" href="blogmap.html" style="background: linear-gradient(.25turn, #ada9dd73, #afa9dd2e);--svg:url(assets/map.svg)">Full Blog Map</a>
-    <button class="bar coll" type="button">2027 Blogs...</button>
+    {% for year in blogquarter.years %}
+		<button class="bar coll" type="button">{{year}} Blogs...</button>
 		<div class="cont">
-		<button class="bar lock" type="button">Oct-Dec</button>
-    <button class="bar lock" type="button">Jul-Sep</button>
-		<button class="bar lock" type="button">Apr-Jun</button>
-		<button class="bar lock" type="button">Jan-Mar</button>
+    {% if year != blogquarter.years[0] %}
+		<button class="bar" onclick="fetchHtml('{{year}}/4th');" type="button">Oct-Dec</button>
+		<button class="bar" onclick="fetchHtml('{{year}}/3rd');" type="button">Jul-Sep</button>
+		<button class="bar" onclick="fetchHtml('{{year}}/2nd');" type="button">Apr-Jun</button>
+		<button class="bar" onclick="fetchHtml('{{year}}/1st');" type="button">Jan-Mar</button>
+    {% else %}
+    <button class="bar{% if blogquarter.current[0] == 0 %} lock{% endif %}" onclick="{% if blogquarter.current[0] == 2 %}fetchHtml('{{year}}/4th'){% elif blogquarter.current[0] == 1 %}Current(){% endif %};" type="button">Oct-Dec</button>
+		<button class="bar{% if blogquarter.current[1] == 0 %} lock{% endif %}" onclick="{% if blogquarter.current[1] == 2 %}fetchHtml('{{year}}/3rd'){% elif blogquarter.current[1] == 1 %}Current(){% endif %};" type="button">Jul-Sep</button>
+		<button class="bar{% if blogquarter.current[2] == 0 %} lock{% endif %}" onclick="{% if blogquarter.current[2] == 2 %}fetchHtml('{{year}}/2nd'){% elif blogquarter.current[2] == 1 %}Current(){% endif %};" type="button">Apr-Jun</button>
+		<button class="bar{% if blogquarter.current[3] == 0 %} lock{% endif %}" onclick="{% if blogquarter.current[3] == 2 %}fetchHtml('{{year}}/1st'){% elif blogquarter.current[3] == 1 %}Current(){% endif %};" type="button">Jan-Mar</button>
+    {% endif %}
 		</div>
-    <button class="bar coll" type="button">2026 Blogs...</button>
-		<div class="cont">
-		<button class="bar" onclick="Current()" type="button">Oct-Dec</button>
-    <button class="bar" onclick="fetchHtml('2026/3rd')" type="button">Jul-Sep</button>
-		<button class="bar" onclick="fetchHtml('2026/2nd');" type="button">Apr-Jun</button>
-		<button class="bar" onclick="fetchHtml('2026/1st');" type="button">Jan-Mar</button>
-		</div>
-    <button class="bar coll" type="button">2025 Blogs...</button>
-		<div class="cont">
-		<button class="bar" onclick="fetchHtml('2025/4th');" type="button">Oct-Dec</button>
-		<button class="bar" onclick="fetchHtml('2025/3rd');" type="button">Jul-Sep</button>
-		<button class="bar" onclick="fetchHtml('2025/2nd');" type="button">Apr-Jun</button>
-		<button class="bar" onclick="fetchHtml('2025/1st');" type="button">Jan-Mar</button>
-		</div>
-		<button class="bar coll" type="button">2024 Blogs...</button>
-		<div class="cont">
-		<button class="bar" onclick="fetchHtml('2024/4th');" type="button">Oct-Dec</button>
-		<button class="bar" onclick="fetchHtml('2024/3rd');" type="button">Jul-Sep</button>
-		<button class="bar" onclick="fetchHtml('2024/2nd');" type="button">Apr-Jun</button>
-		<button class="bar" onclick="fetchHtml('2024/1st');" type="button">Jan-Mar</button>
-		</div>
+    {% endfor %}
 		<button class="bar" onclick="fetchHtml('2023');" type="button">2023 Blog</button>
 <script>
 var coll = document.getElementsByClassName("coll");
