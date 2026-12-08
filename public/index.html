@@ -873,8 +873,9 @@ if(localStorage.getItem("KiwiTheme")==null||localStorage.getItem("KiwiTheme")=="
           var newdrawing = doc.querySelector('.col:not(:has(img[src=""]))').innerHTML;
           document.getElementById("new").innerHTML = newdrawing;
         })
-        .catch(error => {
+        .catch((error) => {
           document.getElementById("new").innerHTML = "error";
+          console.log(error);
         });
     }
     function fetchHtml2() {
@@ -933,7 +934,7 @@ if(localStorage.getItem("KiwiTheme")==null||localStorage.getItem("KiwiTheme")=="
           }
         })
         .catch(error => {
-          document.getElementById("new").innerHTML = "error";
+          document.querySelector("#new3 a").innerHTML = "error: I think last.fm put the api in a paywall";
         });
     }
     fetchHtml();
