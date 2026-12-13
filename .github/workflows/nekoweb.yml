@@ -26,5 +26,4 @@ jobs:
           DEPLOY_DIR: '/kiwimeowo.nekoweb.org'
           CLEANUP: 'True'
           DELAY: '0.5'
-          NEKOWEB_PAGENAME: 'fairfruit'
-          ENCRYPTION_KEY: ${{ secrets.NEKOWEB_ENCRYPTION_KEY }}
+          NEKOWEB_PAGENAME: 'kiwimeowo'
