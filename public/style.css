@@ -1177,3 +1177,19 @@ a.artborder:hover, .art a.artborder:hover{
 ::-webkit-scrollbar-thumb:hover {
   background: var(--blue); 
 }
+
+#warn{
+  position: fixed;
+  top:0;
+  left: 0;
+  background: var(--shadow);
+  height: 100vh;
+  width: 100vw;
+  z-index: 999;
+  padding: 50px 0;
+}
+@media(max-width:900px) { 
+  #warn article{
+    width: calc(100% - 30px);
+  }
+}

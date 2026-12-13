@@ -13,12 +13,11 @@ if(localStorage.getItem("redirect") == "true"){
   <p>This site is still fully functional, but I recommend you to start using my main one... If you want to!</p>
   <center><input type="checkbox" id="rember"></input><label for="rember">Remember my decision</label></center>
   <center><button class="coolbutton" onclick="if(rember==true){localStorage.setItem('redirect','true')};window.location.replace('https://kiwimeowo.net'+window.location.pathname);">Ok, take me there!</button>
-  <button class="coolbutton" onclick="document.getElementById('warn').remove();if(rember==true){localStorage.setItem('redirect','false')}">I'm fine staying here!</button></center>
+  <button class="coolbutton" onclick="document.getElementById('warn').remove();if(rember==true){localStorage.setItem('redirect','false')};sessionStorage.setItem('seenWarnings','true');">I'm fine staying here!</button></center>
   </div></article></section>`;
   document.body.appendChild(warn);
   document.querySelector("#rember").checked=false;
   var rember = false;
-  sessionStorage.setItem("seenWarnings","true");
   document.querySelector("#rember").addEventListener("change", function () {
     if(this.checked==false){
       rember = false;
