@@ -3,6 +3,5 @@
 .site-box .sitefeature{border: 1px solid #3f6884;border-radius:5px;}
 .site-box > a > p{color:#152a70;text-align: right;text-shadow: 1px 1px #bbdcdc;}
 .site-box > a > span{color:#152a70;left: 2.5px;font-size: 10.1px;}
-.site-box::after{content: url(https://kiwimeowo.nekoweb.org/oc/UtSS/Cosmos/chatprof.png); position: absolute; bottom: -5px; left: -5px; pointer-events: none; display: block; rotate: -5deg; image-rendering: pixelated;}
 .post-box{margin:10px 0;background-color:transparent !important;color:#152a70 !important;border-radius:5px;background-image:linear-gradient(#8dc5ee78,#aecee633) !important;filter: drop-shadow(2px 2px 1px #1a38748c);position: relative;border: 1px solid #93c0de !important;}
 .post-title{text-shadow: 1px 1px #bbdcdc;}

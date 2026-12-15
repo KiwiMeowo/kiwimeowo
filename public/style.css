@@ -26,6 +26,7 @@ html{
 button, input, textarea{
   font-weight:500;
   font-family: "Fraunces","Toppan-Bunkyu-Mincho","NotoSansSymbol2",serif, sans-serif;
+  font-size:1em;
 }
 body {
   margin: 0;
